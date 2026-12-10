@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-191151-6855-CotfasMixedDiscreteGaussianPositivity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $s\\ge1$ be an integer, $d=2s+1$, $h>0$, and let $\\sigma$ be a real symmetric positive-definite $2\\times2$ covariance matrix. Define the zero-displacement continuous Gaussian Wigner function\n$$\nW_\\sigma(q,p)=\\frac{2}{h\\sqrt{\\det\\sigma}}\\exp\\!\\left(-\\frac{2\\pi}{h}\\begin{pmatrix}q&p\\end{pmatrix}\\sigma^{-1}\\begin{pmatrix}q\\\\p\\end{pmatrix}\\right).\n$$\n\nOn the complex Hilbert space of functions $\\psi:\\{-s,\\ldots,s\\}\\to\\mathbb C$, define the displaced parity operator for $n,k\\in\\{-s,\\ldots,s\\}$ by\n$$\n(\\widetilde\\Pi(n,k)\\psi)(m)=e^{4\\pi i k(m-n)/d}\\psi(2n-m).\n$$\n\nThe mixed discrete Gaussian construction is the signed lattice sum and trace normalization\n$$\nS_\\sigma(n,k)=\\sum_{\\alpha,\\beta\\in\\mathbb Z}(-1)^{\\alpha\\beta}W_\\sigma\\!\\left(\\left(n+\\frac{\\alpha d}{2}\\right)\\sqrt{\\frac hd},\\left(k+\\frac{\\beta d}{2}\\right)\\sqrt{\\frac hd}\\right),\n$$\n$$\nA_\\sigma=\\sum_{n,k=-s}^{s}S_\\sigma(n,k)\\widetilde\\Pi(n,k),\\qquad \\widetilde\\rho_\\sigma=\\frac{A_\\sigma}{\\operatorname{tr}A_\\sigma}.\n$$\n\nProve or disprove the following conjecture for every such $s,h,\\sigma$. Suppose the covariance satisfies the uncertainty condition\n$$\n\\sigma+i\\begin{pmatrix}0&1\\\\-1&0\\end{pmatrix}\\succeq0.\n$$\nThen the trace normalization is well-defined and yields a density operator, i.e.\n$$\n\\widetilde\\rho_\\sigma\\succeq 0,\\qquad \\operatorname{tr}\\widetilde\\rho_\\sigma=1.\n$$",
+          "title": "Cotfas’s conjecture on positivity of mixed discrete-variable Gaussian states",
+          "value": "The conjecture establishes when the signed periodization of the Gaussian Wigner function defines a genuine density operator in every odd dimension at least three. This justifies using the construction for quantum-state purity and frame-coherence calculations."
+        },
+        "zh": {
+          "statement": "设 $s\\ge1$ 为整数，$d=2s+1$，$h>0$，$\\sigma$ 为实对称正定的 $2\\times2$ 协方差矩阵。定义零位移连续高斯 Wigner 函数\n$$\nW_\\sigma(q,p)=\\frac{2}{h\\sqrt{\\det\\sigma}}\\exp\\!\\left(-\\frac{2\\pi}{h}\\begin{pmatrix}q&p\\end{pmatrix}\\sigma^{-1}\\begin{pmatrix}q\\\\p\\end{pmatrix}\\right).\n$$\n\n在由函数 $\\psi:\\{-s,\\ldots,s\\}\\to\\mathbb C$ 构成的复 Hilbert 空间上，对 $n,k\\in\\{-s,\\ldots,s\\}$ 定义位移宇称算符\n$$\n(\\widetilde\\Pi(n,k)\\psi)(m)=e^{4\\pi i k(m-n)/d}\\psi(2n-m).\n$$\n\n通过带符号的格点求和与迹归一化构造混合离散高斯矩阵\n$$\nS_\\sigma(n,k)=\\sum_{\\alpha,\\beta\\in\\mathbb Z}(-1)^{\\alpha\\beta}W_\\sigma\\!\\left(\\left(n+\\frac{\\alpha d}{2}\\right)\\sqrt{\\frac hd},\\left(k+\\frac{\\beta d}{2}\\right)\\sqrt{\\frac hd}\\right),\n$$\n$$\nA_\\sigma=\\sum_{n,k=-s}^{s}S_\\sigma(n,k)\\widetilde\\Pi(n,k),\\qquad \\widetilde\\rho_\\sigma=\\frac{A_\\sigma}{\\operatorname{tr}A_\\sigma}.\n$$\n\n证明或否证以下对所有上述 $s,h,\\sigma$ 成立的猜想。若协方差矩阵满足不确定性条件\n$$\n\\sigma+i\\begin{pmatrix}0&1\\\\-1&0\\end{pmatrix}\\succeq0.\n$$\n则迹归一化有定义，且所得矩阵为密度算符，即\n$$\n\\widetilde\\rho_\\sigma\\succeq 0,\\qquad \\operatorname{tr}\\widetilde\\rho_\\sigma=1.\n$$",
+          "title": "Cotfas 关于混合离散变量高斯态半正定性的猜想",
+          "value": "该猜想确立带符号周期化的高斯 Wigner 函数在每个不小于三的奇数维空间中构造密度算符的充分条件，为利用这一构造研究量子态纯度和框架相干性提供依据。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Nicolae Cotfas"
+        ],
+        "locator": "arXiv:2610.05623v1, p. 3, Mixed DVGS, after Eq. (22), with Eqs. (10), (11), (18), (21), (22).",
+        "path": "README.md",
+        "prior_credit": "Cotfas introduced the discrete Gaussian construction in [21] and explicitly conjectures the sufficiency of the uncertainty condition in this manuscript. TrureTuring contributors establish the full conjecture in D5.S3.Quantum.CotfasDVGS.result at commit 5f1bb01d92f79c036c93b564d2a7931573620ef4, including trace-one normalization and the determinant-one boundary.",
+        "revision": "40f0a160ff54296fd6b16cc0ebbe81fed2f2a0e8",
+        "sha256": "e8c979830c71f32089113657b688aa010bb5dd12eac74e1a661acd5faaccac5f"
+      },
+      "state": "preparing",
+      "target_digest": "be91006540e66e46da511656b632602a05d8216ab7606ed23f14788b915b3e35"
+    }
+  }
 }
