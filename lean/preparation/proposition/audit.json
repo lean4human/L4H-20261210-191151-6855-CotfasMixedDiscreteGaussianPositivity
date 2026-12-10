@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The smallest case s = 1 gives dimension three. Any strictly positive h and the determinant-one covariance boundary are included.",
+      "clause": "parameters-and-covariance",
+      "conclusion": "Every admissible choice is carried into a statement about the normalized operator at the same s, h and covariance.",
+      "definitions": "The matrix indexed twice by Fin 2 is the source two-by-two covariance. Real matrix positive definiteness includes symmetry.",
+      "dependencies": "The chosen natural and real types and Mathlib’s real Matrix.PosDef supply the parameter restrictions used in all five definitions.",
+      "hypotheses": "The natural bound 1 ≤ s gives exactly the dimensions 3, 5, 7 and onward. The condition 0 < h is strict.",
+      "nonvacuity": "Taking s = 1, h = 1 and the identity covariance gives an instance whose uncertainty matrix has eigenvalues zero and two.",
+      "quantifiers": "Lean universally introduces s in the naturals, h in the reals and the real covariance matrix, subject to the stated antecedents.",
+      "scope_and_credit": "Cotfas specifies the single-mode, zero-displacement family and writes the allowed odd dimensions before equation (21).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Unit determinant gives square root one. The formula continues to use the inverse of the positive-definite covariance there.",
+      "clause": "continuous-wigner-gaussian",
+      "conclusion": "The resulting real weight has coefficient 2 divided by h times the square root of the determinant in the denominator, and exponential coefficient −2π/h.",
+      "definitions": "The Lean dot product of the coordinate vector with the inverse covariance times that vector encodes the quadratic form in equation (10).",
+      "dependencies": "Mathlib supplies the determinant, matrix inverse, matrix-vector product, dot product, square root and real exponential used by this definition.",
+      "hypotheses": "Positive h and positive definite covariance give a positive denominator and a legitimate inverse in the source formula.",
+      "nonvacuity": "For h = 1 and identity covariance, the value at the origin is two, giving a concrete instance of the exact Gaussian.",
+      "quantifiers": "For each admissible h and covariance, the definition takes both Wigner arguments q and p in the reals.",
+      "scope_and_credit": "This is the continuous zero-displacement Wigner function of Definition 1, used as the input function in equation (22).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The integers −s and s both occur as indices. Values of the reflection beyond either endpoint wrap back into the same interval.",
+      "clause": "displaced-parity",
+      "conclusion": "Acting on a vector, the row has the source effect of evaluating that vector at the centered reflection and multiplying by the positive-sign phase.",
+      "definitions": "For output row m the selected input column is the centered modular representative of 2n−m. Its coefficient is the complex phase from equation (18).",
+      "dependencies": "Finset.Icc supplies the index subtype. ZMod.valMinAbs supplies the representative and Complex.exp supplies the coefficient.",
+      "hypotheses": "Odd d = 2s+1 gives a unique representative in the stated interval. All arithmetic in the reflection is modulo d.",
+      "nonvacuity": "At n = k = 0 the operator reflects m to −m and has phase one, including at both interval endpoints.",
+      "quantifiers": "The indices n and k and the matrix row and column range over the same finite set of centered integers from −s to s.",
+      "scope_and_credit": "The formula is Cotfas’s displaced parity operator in equation (18), with the same row action on complex functions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Negative lattice coordinates, odd half-period shifts and determinant-one covariances are included by the same formula.",
+      "clause": "signed-infinite-periodization",
+      "conclusion": "The real infinite sum produces the unnormalized coefficient in equation (22), with the scalar normalization applied at reconstruction.",
+      "definitions": "The real sign is the integer power of −1 with exponent alpha times beta. Both Wigner arguments use the real half-period shifts and the same square-root scale.",
+      "dependencies": "The definition uses Mathlib’s tsum over a product of integers, integer powers on reals and the preceding Wigner definition.",
+      "hypotheses": "Positive h and odd positive d define the real scaling. Real positive-definite covariance gives Gaussian decay on the shifted lattice.",
+      "nonvacuity": "The integer pair (0,0) occurs in every sum and contributes the Wigner value at the unshifted scaled coordinates.",
+      "quantifiers": "For every centered pair n, k the indices alpha and beta range independently over the entire integer lattice.",
+      "scope_and_credit": "Equation (22) defines the full signed periodization. The appendix’s finite numerical sums illustrate the same shifts.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Dimension three and determinant-one covariance use the same normalization. If the unnormalized trace were zero, the Lean expression would be the zero matrix.",
+      "clause": "finite-reconstruction-and-normalization",
+      "conclusion": "Factoring the single normalization constant out of equation (21) yields the displayed finite sum divided by its trace.",
+      "definitions": "The real Wigner sums are lifted to complex scalars on the parity matrices. Scaling the resulting matrix by the inverse of its complex trace gives the normalized operator.",
+      "dependencies": "The reconstruction uses finite matrix sums, complex scalar action and Mathlib trace. At zero inverse the scalar action yields zero and its trace is zero.",
+      "hypotheses": "The centered indices and coefficients are the ones defined above. The trace-one obligation certifies that the denominator is usable.",
+      "nonvacuity": "The admissible identity covariance is covered and the frozen statement requires unit trace for it as for every admissible covariance.",
+      "quantifiers": "For each s, h and covariance, reconstruction ranges over all ordered pairs of the centered finite index set.",
+      "scope_and_credit": "The normalization is the source density convention introduced on page 2 and applied to the mixed construction in equations (21) and (22).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The semidefinite relation includes a zero eigenvalue of the uncertainty matrix, as occurs when the covariance is the identity.",
+      "clause": "uncertainty-premise",
+      "conclusion": "The implication points from the uncertainty premise to positivity and unit trace of the constructed operator.",
+      "definitions": "Lean maps the real covariance entries to complex entries and adds i times the skew matrix with upper entry 1 and lower entry −1.",
+      "dependencies": "Matrix.map, the complex imaginary unit, the literal two-by-two matrix and Matrix.PosSemidef express equation (11) directly.",
+      "hypotheses": "Equation (11) is the complex positive-semidefinite premise, coupled with the separate real covariance positivity in Definition 1.",
+      "nonvacuity": "For the identity covariance the uncertainty matrix has diagonal entries one and off-diagonal entries i and −i, with eigenvalues zero and two.",
+      "quantifiers": "The condition is imposed on each admissible covariance, uniformly for every permitted s and positive h.",
+      "scope_and_credit": "Cotfas asks for sufficiency after equation (22). The Lean target is this direction for the exact mixed-state family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The conjecture includes determinant-one covariance and permits zero eigenvalues of the resulting density operator through the semidefinite relation.",
+      "clause": "density-conclusion",
+      "conclusion": "The two conjuncts state precisely positivity and unit trace. Trace one also implies nonzero unnormalized trace because the Lean inverse of zero is zero.",
+      "definitions": "Matrix.PosSemidef includes Hermitian symmetry, and the second conjunct sets the trace of the same normalized matrix to one.",
+      "dependencies": "The result uses Mathlib’s positivity and trace of the inverse-trace-scaled matrix. The pinned upstream statement has exactly the same two conjuncts.",
+      "hypotheses": "The conclusion follows under the real covariance and complex uncertainty premises and the same bounds on dimension and h.",
+      "nonvacuity": "The identity covariance meets the hypotheses in dimension three and gives a concrete case of the density obligation.",
+      "quantifiers": "The density conditions hold for the matrix built from the same s, h and covariance occurring in each antecedent.",
+      "scope_and_credit": "The positivity prediction belongs to Cotfas. The proof is credited to TrureTuring’s fixed result, and the density normalization follows the source convention.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0589c76c1e500ff1a29eb42a68f5c95b8c708e4040e31695de70c36baa153e2b",
+  "repository": "lean4human/L4H-20261210-191151-6855-CotfasMixedDiscreteGaussianPositivity",
+  "reviewer_operation": "site-review-eVzQJZVMsZzQl7oSu1L2d7hTPqUyiaOJHUgQYrYe8l0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Cotfas’s page 3 conjecture refers to the full family introduced in Definition 1 and equations (10), (11), (18), (21) and (22). The audit covers the odd dimensions, positive Planck parameter, covariance domain, exact Gaussian, modular parity, signed infinite lattice sum, finite reconstruction, inverse-trace normalization, uncertainty premise and density conclusion. The trace condition implements the density convention stated on page 2. The two numerical tendencies on page 4 and the outlook on pages 4 and 5 concern further questions beyond this implication.",
+  "source_digest": "e8c979830c71f32089113657b688aa010bb5dd12eac74e1a661acd5faaccac5f",
+  "target_id": "proposition"
+}
