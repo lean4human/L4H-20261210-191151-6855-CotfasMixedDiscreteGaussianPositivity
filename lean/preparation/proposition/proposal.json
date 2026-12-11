@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $s\\ge1$ be an integer, $d=2s+1$, $h>0$, and let $\\sigma$ be a real symmetric positive-definite $2\\times2$ covariance matrix. Define the zero-displacement continuous Gaussian Wigner function",
+      "id": "parameters-and-covariance",
+      "lean_fragment": "  ∀ s : ℕ, 1 ≤ s → ∀ h : ℝ, 0 < h → ∀ σ : Matrix (Fin 2) (Fin 2) ℝ,\n    σ.PosDef",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $s\\ge1$ be an integer, $d=2s+1$, $h>0$, and let $\\sigma$ be a real symmetric positive-definite $2\\times2$ covariance matrix. Define the zero-displacement continuous Gaussian Wigner function\n$$\nW_\\sigma(q,p)=\\frac{2}{h\\sqrt{\\det\\sigma}}\\exp\\!\\left(-\\frac{2\\pi}{h}\\begin{pmatrix}q&p\\end{pmatrix}\\sigma^{-1}\\begin{pmatrix}q\\\\p\\end{pmatrix}\\right).\n$$",
+      "id": "continuous-wigner-gaussian",
+      "lean_fragment": "noncomputable def cotfasDVGSW (h : ℝ) (σ : Matrix (Fin 2) (Fin 2) ℝ) (q p : ℝ) : ℝ :=\n  2 / (h * Real.sqrt σ.det) * Real.exp (-(2 * Real.pi / h) * (![q, p] ⬝ᵥ (σ⁻¹ *ᵥ ![q, p])))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "On the complex Hilbert space of functions $\\psi:\\{-s,\\ldots,s\\}\\to\\mathbb C$, define the displaced parity operator for $n,k\\in\\{-s,\\ldots,s\\}$ by\n$$\n(\\widetilde\\Pi(n,k)\\psi)(m)=e^{4\\pi i k(m-n)/d}\\psi(2n-m).\n$$",
+      "id": "displaced-parity",
+      "lean_fragment": "noncomputable def cotfasDVGSParity (s : ℕ) (n k : (Finset.Icc (-(s : ℤ)) (s : ℤ))) : Matrix ((Finset.Icc (-(s : ℤ)) (s : ℤ))) ((Finset.Icc (-(s : ℤ)) (s : ℤ))) ℂ :=\n  fun m j => if (j : ℤ) = ((2 * (n : ℤ) - m : ℤ) : ZMod (2*s+1)).valMinAbs then\n    Complex.exp (4 * Real.pi * Complex.I * (k : ℤ) * ((m : ℤ) - n) / (2 * s + 1)) else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The mixed discrete Gaussian construction is the signed lattice sum and trace normalization\n$$\nS_\\sigma(n,k)=\\sum_{\\alpha,\\beta\\in\\mathbb Z}(-1)^{\\alpha\\beta}W_\\sigma\\!\\left(\\left(n+\\frac{\\alpha d}{2}\\right)\\sqrt{\\frac hd},\\left(k+\\frac{\\beta d}{2}\\right)\\sqrt{\\frac hd}\\right),\n$$",
+      "id": "signed-infinite-periodization",
+      "lean_fragment": "noncomputable def cotfasDVGSWSum (s : ℕ) (h : ℝ) (σ : Matrix (Fin 2) (Fin 2) ℝ) (n k : (Finset.Icc (-(s : ℤ)) (s : ℤ))) : ℝ :=\n  ∑' αβ : ℤ × ℤ, (-1 : ℝ) ^ (αβ.1 * αβ.2) *\n    cotfasDVGSW h σ (((n : ℤ) + αβ.1 * (2 * s + 1) / 2) * Real.sqrt (h / (2 * s + 1)))\n      (((k : ℤ) + αβ.2 * (2 * s + 1) / 2) * Real.sqrt (h / (2 * s + 1)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nA_\\sigma=\\sum_{n,k=-s}^{s}S_\\sigma(n,k)\\widetilde\\Pi(n,k),\\qquad \\widetilde\\rho_\\sigma=\\frac{A_\\sigma}{\\operatorname{tr}A_\\sigma}.\n$$",
+      "id": "finite-reconstruction-and-normalization",
+      "lean_fragment": "noncomputable def cotfasDVGSUnnormalized (s : ℕ) (h : ℝ) (σ : Matrix (Fin 2) (Fin 2) ℝ) : Matrix ((Finset.Icc (-(s : ℤ)) (s : ℤ))) ((Finset.Icc (-(s : ℤ)) (s : ℤ))) ℂ :=\n  ∑ n : (Finset.Icc (-(s : ℤ)) (s : ℤ)), ∑ k : (Finset.Icc (-(s : ℤ)) (s : ℤ)), (cotfasDVGSWSum s h σ n k : ℂ) • cotfasDVGSParity s n k\nnoncomputable def cotfasDVGSRhoTilde (s : ℕ) (h : ℝ) (σ : Matrix (Fin 2) (Fin 2) ℝ) : Matrix ((Finset.Icc (-(s : ℤ)) (s : ℤ))) ((Finset.Icc (-(s : ℤ)) (s : ℤ))) ℂ :=\n  ((cotfasDVGSUnnormalized s h σ).trace)⁻¹ • cotfasDVGSUnnormalized s h σ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove or disprove the following conjecture for every such $s,h,\\sigma$. Suppose the covariance satisfies the uncertainty condition\n$$\n\\sigma+i\\begin{pmatrix}0&1\\\\-1&0\\end{pmatrix}\\succeq0.\n$$",
+      "id": "uncertainty-premise",
+      "lean_fragment": "(σ.map (fun x : ℝ => (x : ℂ)) + Complex.I • !![(0 : ℂ), 1; -1, 0]).PosSemidef →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Then the trace normalization is well-defined and yields a density operator, i.e.\n$$\n\\widetilde\\rho_\\sigma\\succeq 0,\\qquad \\operatorname{tr}\\widetilde\\rho_\\sigma=1.\n$$",
+      "id": "density-conclusion",
+      "lean_fragment": "((cotfasDVGSRhoTilde s h σ).PosSemidef ∧ (cotfasDVGSRhoTilde s h σ).trace = 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-40f0a160ff54296fd6b16cc0ebbe81fed2f2a0e8",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target specifies the exact infinite lattice sum and the displaced parity operators. It asks for positive semidefiniteness and unit trace in every odd dimension from three onward, including covariances whose determinant equals one.",
+      "credit": "Nicolae Cotfas posed the conjecture in arXiv:2610.05623v1, page 3, after equation (22). The TrureTuring contributors’ later proof is D5.S3.Quantum.CotfasDVGS.result at commit 5f1bb01d92f79c036c93b564d2a7931573620ef4.",
+      "motivation": "The signed periodization of the Wigner Gaussian is used in Cotfas’s calculations of purity and frame coherence. These calculations require that the trace-normalized matrix represent a quantum state.",
+      "statement": "Let $s\\ge1$ be an integer, $d=2s+1$, $h>0$, and let $\\sigma$ be a real symmetric positive-definite $2\\times2$ covariance matrix. Define the zero-displacement continuous Gaussian Wigner function\n$$\nW_\\sigma(q,p)=\\frac{2}{h\\sqrt{\\det\\sigma}}\\exp\\!\\left(-\\frac{2\\pi}{h}\\begin{pmatrix}q&p\\end{pmatrix}\\sigma^{-1}\\begin{pmatrix}q\\\\p\\end{pmatrix}\\right).\n$$\n\nOn the complex Hilbert space of functions $\\psi:\\{-s,\\ldots,s\\}\\to\\mathbb C$, define the displaced parity operator for $n,k\\in\\{-s,\\ldots,s\\}$ by\n$$\n(\\widetilde\\Pi(n,k)\\psi)(m)=e^{4\\pi i k(m-n)/d}\\psi(2n-m).\n$$\n\nThe mixed discrete Gaussian construction is the signed lattice sum and trace normalization\n$$\nS_\\sigma(n,k)=\\sum_{\\alpha,\\beta\\in\\mathbb Z}(-1)^{\\alpha\\beta}W_\\sigma\\!\\left(\\left(n+\\frac{\\alpha d}{2}\\right)\\sqrt{\\frac hd},\\left(k+\\frac{\\beta d}{2}\\right)\\sqrt{\\frac hd}\\right),\n$$\n$$\nA_\\sigma=\\sum_{n,k=-s}^{s}S_\\sigma(n,k)\\widetilde\\Pi(n,k),\\qquad \\widetilde\\rho_\\sigma=\\frac{A_\\sigma}{\\operatorname{tr}A_\\sigma}.\n$$\n\nProve or disprove the following conjecture for every such $s,h,\\sigma$. Suppose the covariance satisfies the uncertainty condition\n$$\n\\sigma+i\\begin{pmatrix}0&1\\\\-1&0\\end{pmatrix}\\succeq0.\n$$\nThen the trace normalization is well-defined and yields a density operator, i.e.\n$$\n\\widetilde\\rho_\\sigma\\succeq 0,\\qquad \\operatorname{tr}\\widetilde\\rho_\\sigma=1.\n$$",
+      "title": "Cotfas’s conjecture on positivity of mixed discrete-variable Gaussian states"
+    },
+    "zh": {
+      "contribution": "Lean 命题固定无穷格点和及位移宇称算符，要求所得矩阵在所有不小于三的奇数维里均为半正定且迹为一，也包含协方差行列式等于一的情形。",
+      "credit": "Nicolae Cotfas 在 arXiv:2610.05623v1 第 3 页式（22）后提出该猜想。TrureTuring 贡献者随后在提交 5f1bb01d92f79c036c93b564d2a7931573620ef4 的 D5.S3.Quantum.CotfasDVGS.result 中给出证明。",
+      "motivation": "Cotfas 用带符号的 Wigner 高斯周期化构造来计算纯度和框架相干性。这些计算以迹归一化后的矩阵为量子态为前提。",
+      "statement": "设 $s\\ge1$ 为整数，$d=2s+1$，$h>0$，$\\sigma$ 为实对称正定的 $2\\times2$ 协方差矩阵。定义零位移连续高斯 Wigner 函数\n$$\nW_\\sigma(q,p)=\\frac{2}{h\\sqrt{\\det\\sigma}}\\exp\\!\\left(-\\frac{2\\pi}{h}\\begin{pmatrix}q&p\\end{pmatrix}\\sigma^{-1}\\begin{pmatrix}q\\\\p\\end{pmatrix}\\right).\n$$\n\n在由函数 $\\psi:\\{-s,\\ldots,s\\}\\to\\mathbb C$ 构成的复 Hilbert 空间上，对 $n,k\\in\\{-s,\\ldots,s\\}$ 定义位移宇称算符\n$$\n(\\widetilde\\Pi(n,k)\\psi)(m)=e^{4\\pi i k(m-n)/d}\\psi(2n-m).\n$$\n\n通过带符号的格点求和与迹归一化构造混合离散高斯矩阵\n$$\nS_\\sigma(n,k)=\\sum_{\\alpha,\\beta\\in\\mathbb Z}(-1)^{\\alpha\\beta}W_\\sigma\\!\\left(\\left(n+\\frac{\\alpha d}{2}\\right)\\sqrt{\\frac hd},\\left(k+\\frac{\\beta d}{2}\\right)\\sqrt{\\frac hd}\\right),\n$$\n$$\nA_\\sigma=\\sum_{n,k=-s}^{s}S_\\sigma(n,k)\\widetilde\\Pi(n,k),\\qquad \\widetilde\\rho_\\sigma=\\frac{A_\\sigma}{\\operatorname{tr}A_\\sigma}.\n$$\n\n证明或否证以下对所有上述 $s,h,\\sigma$ 成立的猜想。若协方差矩阵满足不确定性条件\n$$\n\\sigma+i\\begin{pmatrix}0&1\\\\-1&0\\end{pmatrix}\\succeq0.\n$$\n则迹归一化有定义，且所得矩阵为密度算符，即\n$$\n\\widetilde\\rho_\\sigma\\succeq 0,\\qquad \\operatorname{tr}\\widetilde\\rho_\\sigma=1.\n$$",
+      "title": "Cotfas 关于混合离散变量高斯态半正定性的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-191151-6855-CotfasMixedDiscreteGaussianPositivity",
+  "review_scope": {
+    "boundary_cases": "The smallest admitted dimension is three. The weak inequality in the complex positive-semidefinite hypothesis includes covariance determinant one. The Planck parameter satisfies a strict positive inequality.",
+    "correspondence": {
+      "conclusion": "The paper asks for positivity of the density-normalized matrix. Lean expresses this by positive semidefiniteness and trace one. Trace one forces the unnormalized trace to be nonzero under the total inverse convention.",
+      "correspondence": "The five Lean definitions encode the Wigner quadratic form, centered modular parity, signed sum over integer pairs, finite weighted matrix sum and inverse-trace scaling in that order.",
+      "definitions": "Equation (10) gives the continuous Wigner Gaussian. The centered residues and equation (18) give the parity action. Equations (21) and (22) give the signed periodization and density normalization.",
+      "hypotheses": "The dimension is any odd integer at least three and the real Planck parameter is strictly positive. The covariance is a real symmetric positive-definite two-by-two matrix satisfying the complex Hermitian uncertainty condition (11).",
+      "reviewer": "site-review-eVzQJZVMsZzQl7oSu1L2d7hTPqUyiaOJHUgQYrYe8l0",
+      "scope": "The proposition is the forward sufficiency prediction for the zero-displacement, single-mode construction. The normalized trace implements the paper’s density condition. Cotfas is the proposer and the fixed TrureTuring theorem is the later solution.",
+      "source_statement": "Nicolae Cotfas explicitly conjectures in arXiv:2610.05623v1, page 3, Mixed DVGS immediately after equation (22), that condition (11) suffices for the mixed discrete Gaussian to be positive semidefinite."
+    },
+    "dependencies": "The target uses Mathlib’s matrix inverse, determinant, trace, positivity predicates, centered modular representatives and infinite sum. The fixed TrureTuring result supplies a separate proof of this proposition.",
+    "domains": "The parameters range over natural s, real h and real two-by-two covariances. Wigner arguments are real, matrix indices are centered integer representatives, and the operator acts on complex functions.",
+    "nonvacuity": "The identity covariance is real symmetric positive definite. Adding the specified imaginary skew block gives a Hermitian matrix with eigenvalues zero and two, so this example is admissible in every permitted dimension and at every positive h.",
+    "preparer": "site-publication-40f0a160ff54296fd6b16cc0ebbe81fed2f2a0e8",
+    "reviewer": "site-review-eVzQJZVMsZzQl7oSu1L2d7hTPqUyiaOJHUgQYrYe8l0",
+    "source_sha256": "e8c979830c71f32089113657b688aa010bb5dd12eac74e1a661acd5faaccac5f",
+    "target_digest": "be91006540e66e46da511656b632602a05d8216ab7606ed23f14788b915b3e35"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Nicolae Cotfas"
+    ],
+    "locator": "arXiv:2610.05623v1, p. 3, Mixed DVGS, after Eq. (22), with Eqs. (10), (11), (18), (21), (22).",
+    "path": "README.md",
+    "prior_credit": "Cotfas introduced the discrete Gaussian construction in [21] and explicitly conjectures the sufficiency of the uncertainty condition in this manuscript. TrureTuring contributors establish the full conjecture in D5.S3.Quantum.CotfasDVGS.result at commit 5f1bb01d92f79c036c93b564d2a7931573620ef4, including trace-one normalization and the determinant-one boundary.",
+    "revision": "40f0a160ff54296fd6b16cc0ebbe81fed2f2a0e8",
+    "sha256": "e8c979830c71f32089113657b688aa010bb5dd12eac74e1a661acd5faaccac5f"
+  },
+  "source_digest": "e8c979830c71f32089113657b688aa010bb5dd12eac74e1a661acd5faaccac5f",
+  "sources": {
+    "README.md": {
+      "sha256": "e8c979830c71f32089113657b688aa010bb5dd12eac74e1a661acd5faaccac5f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped ComplexOrder\n\nnoncomputable def cotfasDVGSW (h : ℝ) (σ : Matrix (Fin 2) (Fin 2) ℝ) (q p : ℝ) : ℝ :=\n  2 / (h * Real.sqrt σ.det) * Real.exp (-(2 * Real.pi / h) * (![q, p] ⬝ᵥ (σ⁻¹ *ᵥ ![q, p])))\nnoncomputable def cotfasDVGSParity (s : ℕ) (n k : (Finset.Icc (-(s : ℤ)) (s : ℤ))) : Matrix ((Finset.Icc (-(s : ℤ)) (s : ℤ))) ((Finset.Icc (-(s : ℤ)) (s : ℤ))) ℂ :=\n  fun m j => if (j : ℤ) = ((2 * (n : ℤ) - m : ℤ) : ZMod (2*s+1)).valMinAbs then\n    Complex.exp (4 * Real.pi * Complex.I * (k : ℤ) * ((m : ℤ) - n) / (2 * s + 1)) else 0\nnoncomputable def cotfasDVGSWSum (s : ℕ) (h : ℝ) (σ : Matrix (Fin 2) (Fin 2) ℝ) (n k : (Finset.Icc (-(s : ℤ)) (s : ℤ))) : ℝ :=\n  ∑' αβ : ℤ × ℤ, (-1 : ℝ) ^ (αβ.1 * αβ.2) *\n    cotfasDVGSW h σ (((n : ℤ) + αβ.1 * (2 * s + 1) / 2) * Real.sqrt (h / (2 * s + 1)))\n      (((k : ℤ) + αβ.2 * (2 * s + 1) / 2) * Real.sqrt (h / (2 * s + 1)))\nnoncomputable def cotfasDVGSUnnormalized (s : ℕ) (h : ℝ) (σ : Matrix (Fin 2) (Fin 2) ℝ) : Matrix ((Finset.Icc (-(s : ℤ)) (s : ℤ))) ((Finset.Icc (-(s : ℤ)) (s : ℤ))) ℂ :=\n  ∑ n : (Finset.Icc (-(s : ℤ)) (s : ℤ)), ∑ k : (Finset.Icc (-(s : ℤ)) (s : ℤ)), (cotfasDVGSWSum s h σ n k : ℂ) • cotfasDVGSParity s n k\nnoncomputable def cotfasDVGSRhoTilde (s : ℕ) (h : ℝ) (σ : Matrix (Fin 2) (Fin 2) ℝ) : Matrix ((Finset.Icc (-(s : ℤ)) (s : ℤ))) ((Finset.Icc (-(s : ℤ)) (s : ℤ))) ℂ :=\n  ((cotfasDVGSUnnormalized s h σ).trace)⁻¹ • cotfasDVGSUnnormalized s h σ\ndef wishpool_target_prop : Prop :=\n  ∀ s : ℕ, 1 ≤ s → ∀ h : ℝ, 0 < h → ∀ σ : Matrix (Fin 2) (Fin 2) ℝ,\n    σ.PosDef → (σ.map (fun x : ℝ => (x : ℂ)) + Complex.I • !![(0 : ℂ), 1; -1, 0]).PosSemidef → ((cotfasDVGSRhoTilde s h σ).PosSemidef ∧ (cotfasDVGSRhoTilde s h σ).trace = 1)\n",
+    "state": "preparing",
+    "target_digest": "be91006540e66e46da511656b632602a05d8216ab7606ed23f14788b915b3e35"
+  },
+  "target_id": "proposition"
+}

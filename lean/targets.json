@@ -24,6 +24,30 @@
           "value": "该猜想确立带符号周期化的高斯 Wigner 函数在每个不小于三的奇数维空间中构造密度算符的充分条件，为利用这一构造研究量子态纯度和框架相干性提供依据。"
         }
       },
+      "review": {
+        "boundary_cases": "The smallest admitted dimension is three. The weak inequality in the complex positive-semidefinite hypothesis includes covariance determinant one. The Planck parameter satisfies a strict positive inequality.",
+        "correspondence": {
+          "conclusion": "The paper asks for positivity of the density-normalized matrix. Lean expresses this by positive semidefiniteness and trace one. Trace one forces the unnormalized trace to be nonzero under the total inverse convention.",
+          "correspondence": "The five Lean definitions encode the Wigner quadratic form, centered modular parity, signed sum over integer pairs, finite weighted matrix sum and inverse-trace scaling in that order.",
+          "definitions": "Equation (10) gives the continuous Wigner Gaussian. The centered residues and equation (18) give the parity action. Equations (21) and (22) give the signed periodization and density normalization.",
+          "hypotheses": "The dimension is any odd integer at least three and the real Planck parameter is strictly positive. The covariance is a real symmetric positive-definite two-by-two matrix satisfying the complex Hermitian uncertainty condition (11).",
+          "reviewer": "site-review-eVzQJZVMsZzQl7oSu1L2d7hTPqUyiaOJHUgQYrYe8l0",
+          "scope": "The proposition is the forward sufficiency prediction for the zero-displacement, single-mode construction. The normalized trace implements the paper’s density condition. Cotfas is the proposer and the fixed TrureTuring theorem is the later solution.",
+          "source_statement": "Nicolae Cotfas explicitly conjectures in arXiv:2610.05623v1, page 3, Mixed DVGS immediately after equation (22), that condition (11) suffices for the mixed discrete Gaussian to be positive semidefinite."
+        },
+        "dependencies": "The target uses Mathlib’s matrix inverse, determinant, trace, positivity predicates, centered modular representatives and infinite sum. The fixed TrureTuring result supplies a separate proof of this proposition.",
+        "domains": "The parameters range over natural s, real h and real two-by-two covariances. Wigner arguments are real, matrix indices are centered integer representatives, and the operator acts on complex functions.",
+        "evidence": {
+          "audit_sha256": "ac2402a2e593bfbf60549972dbe360c4d9c10acf2ce79a373a7b882cbc819422",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0589c76c1e500ff1a29eb42a68f5c95b8c708e4040e31695de70c36baa153e2b"
+        },
+        "nonvacuity": "The identity covariance is real symmetric positive definite. Adding the specified imaginary skew block gives a Hermitian matrix with eigenvalues zero and two, so this example is admissible in every permitted dimension and at every positive h.",
+        "preparer": "site-publication-40f0a160ff54296fd6b16cc0ebbe81fed2f2a0e8",
+        "reviewer": "site-review-eVzQJZVMsZzQl7oSu1L2d7hTPqUyiaOJHUgQYrYe8l0",
+        "source_sha256": "e8c979830c71f32089113657b688aa010bb5dd12eac74e1a661acd5faaccac5f",
+        "target_digest": "be91006540e66e46da511656b632602a05d8216ab7606ed23f14788b915b3e35"
+      },
       "source": {
         "authors": [
           "Nicolae Cotfas"
@@ -34,7 +58,7 @@
         "revision": "40f0a160ff54296fd6b16cc0ebbe81fed2f2a0e8",
         "sha256": "e8c979830c71f32089113657b688aa010bb5dd12eac74e1a661acd5faaccac5f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "be91006540e66e46da511656b632602a05d8216ab7606ed23f14788b915b3e35"
     }
   }
